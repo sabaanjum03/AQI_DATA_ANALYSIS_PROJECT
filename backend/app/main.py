@@ -1,3 +1,4 @@
+from backend.app.routes.analysis import router as analysis_router
 from backend.app.routes.historical import router as historical_router
 from backend.app.routes.cities import router as cities_router
 from backend.app.routes.pollutants import router as pollutants_router
@@ -10,6 +11,8 @@ app = FastAPI(
     description="Air Quality Monitoring and Analytics API",
     version="1.0.0"
 )
+
+app.include_router(analysis_router)
 app.include_router(historical_router)
 app.include_router(cities_router)
 app.include_router(pollutants_router)
