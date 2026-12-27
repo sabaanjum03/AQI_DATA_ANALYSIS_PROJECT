@@ -81,3 +81,52 @@ export const getCityHistoricalAnalysis = (cityName) =>
 // Station-specific Historical Analysis API
 export const getStationHistoricalAnalysis = (stationId) =>
   apiRequest(`/api/historical/station/${encodeURIComponent(stationId)}`);
+
+
+
+export const getDailyPollution = (filters = {}) => {
+  const params = new URLSearchParams();
+
+  if (filters.city_name) params.append("city_name", filters.city_name);
+  if (filters.pollutant) params.append("pollutant", filters.pollutant);
+  if (filters.station_id) params.append("station_id", filters.station_id);
+  if (filters.start_date) params.append("start_date", filters.start_date);
+  if (filters.end_date) params.append("end_date", filters.end_date);
+
+  if (filters.limit) params.append("limit", filters.limit);
+  if (filters.offset !== undefined) params.append("offset", filters.offset);
+
+  const query = params.toString();
+
+  return apiRequest(
+    `/api/analysis/daily-pollution${query ? `?${query}` : ""}`
+  );
+};
+
+export const getDailyPollutionSummary = (filters = {}) => {
+  const params = new URLSearchParams();
+
+  if (filters.city_name) params.append("city_name", filters.city_name);
+  if (filters.pollutant) params.append("pollutant", filters.pollutant);
+  if (filters.start_date) params.append("start_date", filters.start_date);
+  if (filters.end_date) params.append("end_date", filters.end_date);
+
+  const query = params.toString();
+
+  return apiRequest(
+    `/api/analysis/daily-pollution/summary${query ? `?${query}` : ""}`
+  );
+};
+
+export const getDataQualitySummary = () =>
+  apiRequest("/api/quality/summary");
+
+export const getDataQualityIssues = (filters = {}) => {
+  const params = new URLSearchParams();
+
+  params.append("issue_type", filters.issue_type || "all");
+  params.append("limit", filters.limit ?? 50);
+  params.append("offset", filters.offset ?? 0);
+
+  return apiRequest(`/api/quality/issues?${params.toString()}`);
+};
